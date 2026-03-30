@@ -1,0 +1,14 @@
+{% extends 'adminbase.html' %}
+{% load static %}
+{% block admin %}
+<h2>Add New Blog</h2>
+
+<form method="post" enctype="multipart/form-data">
+    {% csrf_token %}
+    {{form.as_p}}
+    <button type="submit" class="btn logout-btn">Add</button>
+</form>
+
+
+
+{% endblock %}

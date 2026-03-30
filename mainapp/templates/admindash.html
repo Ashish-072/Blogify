@@ -1,0 +1,13 @@
+{% extends 'adminbase.html' %}
+{% load static %}
+{% block admin %}
+<h2>Admin Dashboard</h2>
+<div class="row mt-4">
+    <div class="col-md-4">
+        <div class="card py-5 text-center border-0 shadow">
+            <h1>{{blog_count}}</h1>
+            <h4>Blog Count</h4>
+        </div>
+    </div>
+</div>
+{% endblock %}

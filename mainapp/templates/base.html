@@ -1,0 +1,225 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Blogify</title>
+    <link rel="stylesheet" href="{% static 'css/bootstrap.css' %}">
+    <style>
+        :root {
+            --ink: #1b1a1c;
+            --charcoal: #2b2a2f;
+            --mist: #f3ece2;
+            --accent: #d97706;
+            --accent-deep: #b45309;
+            --sea: #0ea5a4;
+            --rose: #fff2dd;
+        }
+
+        body {
+            background:
+                radial-gradient(900px 380px at 10% -10%, rgba(14, 165, 164, 0.16), transparent 60%),
+                radial-gradient(700px 300px at 100% 0%, rgba(217, 119, 6, 0.18), transparent 55%),
+                linear-gradient(180deg, #fbf5ec 0%, #f3ece2 100%);
+            color: var(--ink);
+            font-family: "Georgia", "Times New Roman", serif;
+        }
+
+        .brand-mark {
+            font-family: "Playfair Display", "Georgia", serif;
+            letter-spacing: 0.5px;
+        }
+
+        .nav-shadow {
+            backdrop-filter: blur(10px);
+            background: rgba(255, 249, 240, 0.92);
+            border-bottom: 1px solid rgba(14, 165, 164, 0.18);
+        }
+
+        .hero-wrap {
+            background: linear-gradient(135deg, #0ea5a4 0%, #0f766e 45%, #0b3b36 100%);
+            color: #fff;
+            border-radius: 24px;
+            box-shadow: 0 30px 80px rgba(14, 165, 164, 0.28);
+            overflow: hidden;
+        }
+
+        .hero-tag {
+            font-size: 0.85rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: rgba(255, 255, 255, 0.75);
+        }
+
+        .hero-title {
+            font-family: "Playfair Display", "Georgia", serif;
+            font-size: clamp(2.3rem, 4vw, 3.6rem);
+            line-height: 1.1;
+        }
+
+        .hero-card {
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            border-radius: 18px;
+        }
+
+        .btn-accent {
+            background: var(--accent);
+            border: none;
+            color: #1f2937;
+            font-weight: 600;
+        }
+
+        .btn-accent:hover {
+            background: var(--accent-deep);
+            color: #fff;
+        }
+
+        .pill {
+            background: #fff8ec;
+            border: 1px solid rgba(14, 165, 164, 0.18);
+            border-radius: 999px;
+            padding: 0.35rem 0.85rem;
+            font-size: 0.85rem;
+        }
+
+        .feature-card {
+            background: #fffdf8;
+            border-radius: 18px;
+            border: 1px solid rgba(14, 165, 164, 0.14);
+            box-shadow: 0 12px 30px rgba(14, 165, 164, 0.1);
+        }
+
+        .footer-wrap {
+            background: #1b1a1c;
+            color: #e7dfd2;
+        }
+
+        .footer-wrap a {
+            color: #e5e7eb;
+            text-decoration: none;
+        }
+
+        .footer-wrap a:hover {
+            color: var(--accent);
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container-fluid">
+        <!-- navbar start -->
+        <div class="row sticky-top">
+            <div class="col-sm-12 p-0">
+                <nav class="navbar navbar-expand-lg nav-shadow">
+                    <div class="container py-2">
+                        <a class="navbar-brand brand-mark fs-3" href="{% url 'index' %}">Blogify</a>
+                        <button class="navbar-toggler" type="button" data-bs-toggle="collapse"
+                            data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent"
+                            aria-expanded="false" aria-label="Toggle navigation">
+                            <span class="navbar-toggler-icon"></span>
+                        </button>
+                        <div class="collapse navbar-collapse" id="navbarSupportedContent">
+                            <ul class="navbar-nav mx-auto mb-2 mb-lg-0 gap-lg-2">
+                                <li class="nav-item">
+                                    <a class="nav-link fw-semibold active" aria-current="page"
+                                        href="{% url 'index' %}">Home</a>
+                                </li>
+                                <li class="nav-item">
+                                    <a class="nav-link fw-semibold" href="#">Stories</a>
+                                </li>
+                                <li class="nav-item">
+                                    <a class="nav-link fw-semibold" href="#">Topics</a>
+                                </li>
+                                <li class="nav-item dropdown">
+                                    <a class="nav-link dropdown-toggle fw-semibold" href="#" role="button"
+                                        data-bs-toggle="dropdown" aria-expanded="false">
+                                        Resources
+                                    </a>
+                                    <ul class="dropdown-menu">
+                                        <li><a class="dropdown-item" href="#">Writing Guides</a></li>
+                                        <li><a class="dropdown-item" href="#">Community</a></li>
+                                        <li>
+                                            <hr class="dropdown-divider">
+                                        </li>
+                                        <li><a class="dropdown-item" href="#">Newsletter</a></li>
+                                    </ul>
+                                </li>
+                            </ul>
+                            <div class="d-flex align-items-center gap-2">
+                                <span class="pill d-none d-lg-inline">Fresh ideas weekly</span>
+                                <a href="{% url 'login' %}" class="btn btn-accent px-4">Login</a>
+                            </div>
+                        </div>
+                    </div>
+                </nav>
+            </div>
+        </div>
+        <!-- navbar end -->
+
+        {% block main %}
+        {% endblock %}
+
+        <!-- footer start -->
+        <div class="row">
+            <div class="col-sm-12 p-0">
+                <footer class="footer-wrap pt-5 mt-5">
+                    <div class="container pb-4">
+                        <div class="row gy-4">
+                            <div class="col-lg-4">
+                                <h4 class="brand-mark mb-3">Blogify</h4>
+                                <p class="text-light">
+                                    A modern space for writers and readers who love deep, thoughtful storytelling.
+                                </p>
+                                <div class="d-flex gap-3">
+                                    <a href="#">Facebook</a>
+                                    <a href="#">Twitter</a>
+                                    <a href="#">LinkedIn</a>
+                                </div>
+                            </div>
+                            <div class="col-lg-2 col-6">
+                                <h6 class="text-uppercase fw-bold mb-3">Explore</h6>
+                                <ul class="list-unstyled">
+                                    <li class="mb-2"><a href="#">Latest</a></li>
+                                    <li class="mb-2"><a href="#">Popular</a></li>
+                                    <li class="mb-2"><a href="#">Editors</a></li>
+                                    <li><a href="#">Archives</a></li>
+                                </ul>
+                            </div>
+                            <div class="col-lg-3 col-6">
+                                <h6 class="text-uppercase fw-bold mb-3">Writers</h6>
+                                <ul class="list-unstyled">
+                                    <li class="mb-2"><a href="#">Guidelines</a></li>
+                                    <li class="mb-2"><a href="#">Pitch a Story</a></li>
+                                    <li class="mb-2"><a href="#">Become a Member</a></li>
+                                    <li><a href="#">FAQ</a></li>
+                                </ul>
+                            </div>
+                            <div class="col-lg-3">
+                                <h6 class="text-uppercase fw-bold mb-3">Stay in Touch</h6>
+                                <p class="text-light mb-2">hello@blogify.com</p>
+                                <p class="text-light mb-3">Lucknow, India</p>
+                                <form class="d-flex gap-2">
+                                    <input type="email" class="form-control" placeholder="Email address"
+                                        aria-label="Email">
+                                    <button class="btn btn-accent" type="submit">Join</button>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="text-center py-3 border-top border-secondary">
+                        &copy; 2026 Blogify. All rights reserved. Built by <a
+                            href="https://www.linkedin.com/in/ashish-shukla-600b422bb/" target="_blank"
+                            rel="noopener">Ashish Shukla </a>.
+                    </div>
+                </footer>
+            </div>
+        </div>
+        <!-- footer end -->
+    </div>
+    <script src="{% static 'js/bootstrap.bundle.js' %}"></script>
+</body>
+
+</html>

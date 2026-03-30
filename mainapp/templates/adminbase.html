@@ -1,0 +1,303 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard</title>
+    <link rel="stylesheet" href="{% static 'css/bootstrap.css' %}">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Space+Grotesk:wght@300;400;500;600;700&display=swap');
+
+        :root {
+            --bg: #f7f1e8;
+            --panel: #fff8ec;
+            --ink: #1b1a1c;
+            --muted: #6a5e52;
+            --accent: #d97706;
+            --accent-2: #0ea5a4;
+            --shadow: 0 24px 60px rgba(27, 26, 28, 0.12);
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            margin: 0;
+            font-family: "Space Grotesk", system-ui, sans-serif;
+            color: var(--ink);
+            background:
+                radial-gradient(900px 380px at 10% -10%, rgba(14, 165, 164, 0.16), transparent 60%),
+                radial-gradient(700px 300px at 100% 0%, rgba(217, 119, 6, 0.18), transparent 55%),
+                linear-gradient(180deg, #fbf5ec 0%, #f3ece2 100%);
+        }
+
+        .layout {
+            height: 100vh;
+            padding: 20px;
+            box-sizing: border-box;
+            overflow-x: hidden;
+        }
+
+        .topbar {
+            border-radius: 20px;
+            background: var(--panel);
+            box-shadow: var(--shadow);
+            padding: 18px 28px;
+        }
+
+        .brand h4 {
+            font-family: "Instrument Serif", serif;
+            font-size: 1.7rem;
+            margin: 0;
+            letter-spacing: 0.4px;
+        }
+
+        .brand small {
+            color: var(--muted);
+            font-weight: 500;
+        }
+
+        .admin-chip {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            background: #fff3dd;
+            border: 1px solid rgba(217, 119, 6, 0.3);
+            padding: 6px 14px;
+            border-radius: 999px;
+            font-weight: 600;
+            color: #7a3f00;
+        }
+
+        .admin-dot {
+            width: 10px;
+            height: 10px;
+            background: var(--accent);
+            border-radius: 50%;
+            box-shadow: 0 0 0 6px rgba(217, 119, 6, 0.18);
+        }
+
+        .main {
+            margin-top: 22px;
+            min-height: 0;
+            gap: 18px;
+            flex-wrap: nowrap;
+            --bs-gutter-x: 0;
+            margin-left: 0;
+            margin-right: 0;
+        }
+
+        .sidebar {
+            border-radius: 22px;
+            background: #fff9f0;
+            box-shadow: var(--shadow);
+            padding: 26px 22px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .sidebar::after {
+            content: "";
+            position: absolute;
+            inset: -60% -40% auto auto;
+            width: 220px;
+            height: 220px;
+            background: radial-gradient(circle, rgba(14, 165, 164, 0.25), transparent 70%);
+            opacity: 0.9;
+            pointer-events: none;
+        }
+
+        .nav-title {
+            text-transform: uppercase;
+            font-size: 0.78rem;
+            letter-spacing: 1.6px;
+            color: var(--muted);
+            font-weight: 600;
+            margin-bottom: 18px;
+        }
+
+        .nav-link {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 12px 14px;
+            border-radius: 12px;
+            color: var(--ink);
+            font-weight: 600;
+            transition: transform 0.2s ease, background 0.2s ease;
+        }
+
+        .nav-link:hover,
+        .nav-link:focus {
+            background: rgba(14, 165, 164, 0.12);
+            color: var(--ink);
+            transform: translateX(4px);
+        }
+
+        .nav-link .badge {
+            font-size: 0.7rem;
+            background: rgba(14, 165, 164, 0.15);
+            color: #0f6f6e;
+        }
+
+        .logout-btn {
+            background: var(--accent);
+            border: none;
+            color: #fff;
+            font-weight: 600;
+            padding: 10px 16px;
+            border-radius: 12px;
+            width: 100%;
+        }
+
+        .logout-btn:hover {
+            background: #b45309;
+            color: #fff;
+        }
+
+        .content-card {
+            border-radius: 22px;
+            background: #fffdf8;
+            box-shadow: var(--shadow);
+            padding: 26px;
+            min-height: 100%;
+            animation: fadeUp 0.6s ease both;
+        }
+
+        .content-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-bottom: 18px;
+        }
+
+        .content-header h5 {
+            margin: 0;
+            font-weight: 700;
+        }
+
+        .content-header small {
+            color: var(--muted);
+        }
+
+        @keyframes fadeUp {
+            from {
+                opacity: 0;
+                transform: translateY(12px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @media (max-width: 991px) {
+            .layout {
+                padding: 14px;
+            }
+
+            .topbar {
+                padding: 16px;
+            }
+
+            .main {
+                min-height: auto;
+                flex-wrap: wrap;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container-fluid layout">
+        <!-- header -->
+        <div class="row">
+            <div class="col-12">
+                <div class="topbar d-flex align-items-center justify-content-between flex-wrap gap-3">
+                    <div class="brand">
+                        <h4>Blogify Admin</h4>
+                        <small>Control center for posts, people, and publishing</small>
+                    </div>
+                    <div class="admin-chip">
+                        <span class="admin-dot"></span>
+                        ADMIN
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- header end -->
+        <!-- main start -->
+        <div class="row main flex-nowrap">
+            <div class="col-lg-3 col-md-4">
+                <div class="sidebar h-100">
+                    <div class="nav-title">Navigation</div>
+                    <ul class="list-unstyled">
+                        <li class="mb-2">
+                            <a href="{% url 'admindash' %}" class="nav-link">
+                                <span>Dashboard</span>
+                                <span class="badge rounded-pill ms-auto">Home</span>
+                            </a>
+                        </li>
+                        <li class="mb-2">
+                            <a href="{% url 'addblog' %}" class="nav-link">
+                                <span>Add Blog</span>
+                                <span class="badge rounded-pill ms-auto">New</span>
+                            </a>
+                        </li>
+                        <li class="mb-2">
+                            <a href="{% url 'viewblogs' %}" class="nav-link">
+                                <span>View Blogs</span>
+                                <span class="badge rounded-pill ms-auto">List</span>
+                            </a>
+                        </li>
+                    </ul>
+                    <hr class="my-4">
+                    <a href="{% url 'logout' %}" class="logout-btn text-center d-block">Logout</a>
+                </div>
+            </div>
+            <div class="col-lg-9 col-md-8 mt-4 mt-md-0">
+                <div class="content-card">
+                    <div class="content-header">
+                        <h5>Workspace</h5>
+                        <small>All admin actions appear here.</small>
+                    </div>
+                    {% block admin %}
+                    {% endblock %}
+                </div>
+            </div>
+        </div>
+        <!-- main end -->
+    </div>
+
+    {% if messages %}
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script>
+        (function () {
+            const tagToIcon = {
+                success: "success",
+                error: "error",
+                warning: "warning",
+                info: "info",
+                debug: "question"
+            };
+            {% for m in messages %}
+            Swal.fire({
+                text: "{{ m|escapejs }}",
+                icon: tagToIcon["{{ m.tags }}"] || "info",
+                confirmButtonText: "OK"
+            });
+            {% endfor %}
+        })();
+    </script>
+    {% endif %}
+
+    <script src="{% static 'js/bootstrap.bundle.js' %}"></script>
+</body>
+
+</html>
